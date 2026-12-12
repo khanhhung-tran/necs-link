@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NECS Link · student concept prototype</title>
+<meta name="description" content="Student concept prototype for a BUSM2712 international expansion pitch. Illustrative data only.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231F7A88%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22700%22%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF4F4,#0A1C24);--card:light-dark(#FFFFFF,#112A35);--ink:light-dark(#0E2A36,#E8F2F2);--soft:light-dark(#4A606A,#A9C3C8);--line:light-dark(#D3E1E3,#21414E);--teal:light-dark(#1F7A88,#5CC3D1);--amber:#E8A33D;--ok:light-dark(#1C7A4A,#58C98E);--warn:light-dark(#A4501B,#F2A066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--amber);color:#14232A;font-size:14px;padding:10px 16px;text-align:center}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.top{background:#0E2A36;color:#E8F2F2;border-radius:20px;padding:20px;margin-top:12px}
+.top p{margin:0}
+.top .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:22px}
+.brand span{color:var(--amber)}
+.who{font-size:14px;color:#A9C3C8}
+.lang{display:flex;gap:6px;flex:none}
+.lang button{white-space:nowrap;flex:none;background:transparent;color:#E8F2F2;border:1px solid #3B6270;border-radius:999px;padding:6px 10px;font-size:13px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#E8F2F2;color:#0E2A36}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.who{margin-top:4px!important}
+.kpi b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(20px,6vw,26px)}
+.kpi small{color:#A9C3C8;font-size:13px}
+.langmsg{font-size:13px;color:#A9C3C8;margin-top:10px;min-height:20px}
+</style>
+<p class="note">Student concept prototype for a university pitch. Illustrative data only. Not an NECS product or website.</p>
+<div class="wrap">
+<header class="top">
+<div class="row"><div><p class="brand">NECS <span>Link</span></p><p class="who">Sokha Fruit Export Co. · Tbong Khmum (sample)</p></div>
+<div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-l="en">EN</button><button aria-pressed="false" data-l="km">ខ្មែរ</button><button aria-pressed="false" data-l="zh">中文</button></div></div>
+<p class="langmsg" id="langmsg"></p>
+<div class="kpis">
+<div class="kpi"><b id="kPallets">24</b><small>pallets stored</small></div>
+<div class="kpi"><b id="kTemp">—</b><small>live avg temp</small></div>
+<div class="kpi"><b id="kCredit">—</b><small>credit available</small></div>
+</div>
+</header>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.tabs button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-weight:600;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.card h2{font-size:22px;margin-bottom:6px}
+.card p.sub{color:var(--soft);font-size:14px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+select,input[type=number],input[type=date]{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:400;margin:8px 0}
+.checks input{width:20px;height:20px}
+.go{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:12px;background:var(--amber);color:#14232A;font-weight:700;font-size:16px;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.done{display:none;margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid var(--ok)}
+.done.on{display:block}
+</style>
+<nav class="tabs" role="tablist" aria-label="Sections">
+<button role="tab" id="t-book" aria-selected="true" aria-controls="p-book">Book</button>
+<button role="tab" id="t-stock" aria-selected="false" aria-controls="p-stock">Stock</button>
+<button role="tab" id="t-fin" aria-selected="false" aria-controls="p-fin">Finance</button>
+<button role="tab" id="t-trace" aria-selected="false" aria-controls="p-trace">Trace</button>
+</nav>
+
+<section class="panel on" id="p-book" role="tabpanel" aria-labelledby="t-book">
+<div class="card">
+<h2>Book a cold-chain slot</h2>
+<p class="sub">One request covers cooling, bonded storage, customs and financing.</p>
+<form id="bookForm">
+<label for="prod">Product</label>
+<select id="prod"><option>Fresh durian</option><option>Fresh mango</option><option>Frozen seafood</option></select>
+<label for="pal">Pallets</label>
+<input id="pal" type="number" min="1" max="200" value="12">
+<label for="day">Harvest / pick-up date</label>
+<input id="day" type="date">
+<p style="font-weight:600;font-size:14px;margin:14px 0 4px">Services</p>
+<div class="checks">
+<label><input type="checkbox" checked> Pre-cooling at partner point</label>
+<label><input type="checkbox" checked> Reefer truck to the bonded hub</label>
+<label><input type="checkbox" checked> Bonded storage and customs filing</label>
+<label><input type="checkbox" id="wantFin"> Borrow against this stock</label>
+</div>
+<button class="go" type="submit">Request slot</button>
+</form>
+<div class="done" id="done" role="status"></div>
+</div>
+</section>
+
+<style>
+.lot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.lot:first-of-type{border-top:0}
+.lot b{font-size:15px}.lot small{color:var(--soft);font-size:13px}
+.temp{font-family:'Space Grotesk',Arial,sans-serif;font-size:22px;font-weight:700;text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.w{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.fig{position:relative;height:120px;margin-top:10px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<section class="panel" id="p-stock" role="tabpanel" aria-labelledby="t-stock">
+<div class="card">
+<h2>Live stock and temperature</h2>
+<p class="sub">Sensor readings every few seconds. The same view is shared with the lending bank.</p>
+<div id="lots"></div>
+<div class="fig"><svg id="spark" aria-label="Temperature trend for lot A, last readings"></svg></div>
+<p class="sub" style="margin-top:6px">Trend: lot A (fresh durian), last 30 readings.</p>
+</div>
+</section>
+
+<style>
+.big{margin:4px 0 0;font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(34px,10vw,48px);font-weight:700;color:var(--teal);line-height:1}
+.meter{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;background:var(--amber);transition:width .3s}
+input[type=range]{width:100%;accent-color:var(--teal);height:44px}
+.steps{margin:12px 0 0;padding-left:20px;font-size:14px;color:var(--soft)}
+</style>
+<section class="panel" id="p-fin" role="tabpanel" aria-labelledby="t-fin">
+<div class="card">
+<h2>Stock becomes working capital</h2>
+<p class="sub">The bank sees verified stock and temperature data, then advances part of its value.</p>
+<label for="val">Value of stored goods (US$, sample)</label>
+<input id="val" type="number" min="0" step="1000" value="180000">
+<label for="rate">Advance rate set by the bank: <span id="rateOut"></span></label>
+<input id="rate" type="range" min="40" max="80" value="60">
+<p style="margin:14px 0 0;font-size:14px;color:var(--soft)">Credit available</p>
+<p class="big" id="credit">—</p>
+<div class="meter" aria-hidden="true"><i id="bar"></i></div>
+<ol class="steps">
+<li>Goods enter the bonded hub and are logged by sensors.</li>
+<li>The bank reads the live data and sets the advance.</li>
+<li>Stock is released only on the bank’s order once the buyer pays.</li>
+</ol>
+<button class="go" id="ask" type="button">Request advance</button>
+<div class="done" id="askDone" role="status"></div>
+</div>
+</section>
+
+<style>
+.trace{list-style:none;margin:0;padding:0}
+.trace li{position:relative;padding:0 0 18px 30px}
+.trace li::before{content:"";position:absolute;left:7px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.trace li:last-child::before{display:none}
+.trace li::after{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--teal)}
+.trace li.next::after{background:var(--card);border:2px solid var(--teal)}
+.trace b{display:block}.trace small{color:var(--soft);font-size:13px}
+.code{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.code svg{width:88px;height:88px;flex:none}
+</style>
+<section class="panel" id="p-trace" role="tabpanel" aria-labelledby="t-trace">
+<div class="card">
+<h2>Carton trace: protect “Made in Cambodia”</h2>
+<p class="sub">Each carton’s code shows the whole journey to the buyer in China.</p>
+<div class="code"><svg id="codeArt" viewBox="0 0 21 21" aria-label="Sample carton code"></svg><div><b>Carton KH-TBK-0417 (sample)</b><br><small style="color:var(--soft)">Origin stays Cambodian: goods sit in bonded status in Vietnam and are not re-labelled.</small></div></div>
+<ol class="trace" id="trace"></ol>
+</div>
+</section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const usd=n=>'US$'+Math.round(n).toLocaleString('en-US');
+
+// language note (full translations are part of the pilot)
+const msgs={en:'',km:'Khmer interface: planned for the pilot (prototype shows English).',zh:'中文界面：试点阶段上线（原型显示英文）。'};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+$('#langmsg').textContent=msgs[b.dataset.l];}));
+
+// tabs
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);});};
+tabs.forEach(t=>t.addEventListener('click',()=>show(t)));
+
+// booking
+const d=new Date();d.setDate(d.getDate()+3);
+$('#day').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();
+const p=Math.max(1,Math.min(200,+$('#pal').value||1));
+const fin=$('#wantFin').checked;
+const box=$('#done');
+box.textContent='Slot held (demo): '+p+' pallets of '+$('#prod').value.toLowerCase()+'. Pick-up truck and customs filing scheduled for '+$('#day').value+'.'+(fin?' Financing request sent to the partner bank.':'');
+box.classList.add('on');});
+
+// live stock simulation
+const lots=[{id:'A',name:'Lot A · fresh durian',pal:12,set:12,t:12.4,unit:'°C'},{id:'B',name:'Lot B · fresh mango',pal:8,set:12,t:11.8,unit:'°C'},{id:'C',name:'Lot C · frozen seafood',pal:4,set:-20,t:-20.6,unit:'°C'}];
+const hist=[];
+const renderLots=()=>{$('#lots').innerHTML=lots.map(l=>{const off=Math.abs(l.t-l.set)>1.5;
+return '<div class="lot"><div><b>'+l.name+'</b><br><small>'+l.pal+' pallets · target '+l.set+l.unit+' · <span class="pill'+(off?' w':'')+'">'+(off?'Check':'In range')+'</span></small></div><div class="temp">'+l.t.toFixed(1)+l.unit+'</div></div>';}).join('');
+$('#kTemp').textContent=lots[0].t.toFixed(1)+'°C';};
+const spark=$('#spark');
+const draw=()=>{const W=spark.clientWidth,H=spark.clientHeight;if(!W||hist.length<2){return;}
+const lo=10,hi=15,x=i=>i/(29)*(W-8)+4,y=v=>H-6-(v-lo)/(hi-lo)*(H-12);
+const pts=hist.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+const band='<rect x="0" y="'+y(13.5)+'" width="'+W+'" height="'+(y(10.5)-y(13.5))+'" fill="currentColor" opacity=".08"/>';
+spark.innerHTML=band+'<polyline points="'+pts+'" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round"/>';};
+const sparkRO=new ResizeObserver(draw);sparkRO.observe(spark);
+const tick=()=>{lots.forEach(l=>{l.t+= (l.set-l.t)*0.25+(Math.random()-0.5)*0.6;});
+hist.push(lots[0].t);if(hist.length>30)hist.shift();renderLots();draw();};
+for(let i=0;i<30;i++)tick();
+setInterval(tick,3000);
+
+// finance
+const fin=()=>{const v=Math.max(0,+$('#val').value||0),r=+$('#rate').value;
+$('#rateOut').textContent=r+'%';$('#credit').textContent=usd(v*r/100);$('#kCredit').textContent=usd(v*r/100/1000)+'k';
+$('#bar').style.width=r+'%';};
+$('#val').addEventListener('input',fin);$('#rate').addEventListener('input',fin);fin();
+$('#ask').addEventListener('click',()=>{const b=$('#askDone');b.textContent='Request sent (demo). The bank reviews the live stock data; funds move only after its approval.';b.classList.add('on');});
+
+// trace
+const steps=[['Orchard, Tbong Khmum','Harvested and graded · day 0',''],['Registered packhouse','Packed for China, carton code printed · day 0',''],['Partner pre-cooling point','Cooled within hours of harvest · day 0',''],['Border crossing','Sealed reefer truck, bonded transit · day 1',''],['NECS bonded cold hub','Stored under live monitoring · day 1–3',''],['Seaport','Loaded for China · day 3','next'],['Buyer in China','Scans the code to see this record','next']];
+$('#trace').innerHTML=steps.map(s=>'<li class="'+s[2]+'"><b>'+s[0]+'</b><small>'+s[1]+'</small></li>').join('');
+// decorative code pattern (not a working QR)
+let cells='';for(let r=0;r<21;r++)for(let c=0;c<21;c++){const corner=(r<8&&c<8)||(r<8&&c>12)||(r>12&&c<8);
+if(!corner&&(r*7+c*13+r*c)%5<2)cells+='<rect x="'+c+'" y="'+r+'" width="1" height="1"/>';}
+const finder=(x,y)=>'<rect x="'+x+'" y="'+y+'" width="7" height="7"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3"/>';
+$('#codeArt').innerHTML='<rect width="21" height="21" fill="#fff"/><g fill="#0E2A36">'+cells+finder(0,0)+finder(14,0)+finder(0,14)+'</g>';
+}
+</script>
+</body>
+</html>
